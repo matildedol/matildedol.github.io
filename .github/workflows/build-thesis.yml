@@ -5,7 +5,7 @@ on:
     branches: ["main"]
     paths:
       - "tex/thesis/**"
-      - ".github/workflows/build_thesis.yml"
+      - ".github/workflows/build-thesis.yml"
       - ".latexmkrc"
   workflow_dispatch:
 
@@ -17,7 +17,7 @@ jobs:
       - name: Compile Thesis
         uses: xu-cheng/latex-action@v3
         with:
-          root_file: tex/thesis/thesis.tex
+          root_file: tex/thesis/tesi.tex
           work_in_root_file_dir: true
           args: -r ../.latexmkrc
           texlive_version: latest
@@ -25,5 +25,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: thesis-pdf
-          path: tex/thesis/thesis.pdf
+          path: tex/thesis/tesi.pdf
           if-no-files-found: error
