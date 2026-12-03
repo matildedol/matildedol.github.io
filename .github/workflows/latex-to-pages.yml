@@ -115,22 +115,31 @@ jobs:
           args: -r ../.latexmkrc
           texlive_version: latest
 
+      # --- BSc Thesis ---
+      - name: Compile Thesis
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: tex/thesis/thesis.tex
+          work_in_root_file_dir: true
+          args: -r ../.latexmkrc
+          texlive_version: latest
+
       # --- Collect PDFs for Pages ---
       - name: Prepare Pages artifact
         run: |
           mkdir -p public/files
-          cp -R files/*                             public/files/
-          cp tex/cv/cv.pdf                          public/files/cv.pdf
-          cp tex/Visiting_Ricci/main.pdf            public/files/Ricci.pdf
-          cp tex/Sliding_Ricci/main.pdf             public/files/Sliding_Ricci.pdf
-          cp tex/Sliding_Sobolev/main.pdf           public/files/Sliding_Sobolev.pdf
-          cp tex/bscthesis/bscthesis.pdf            public/files/bscthesis.pdf
-          cp tex/ot_bams/main.pdf                   public/files/ot_bams.pdf
-          cp tex/Information_Geometry/main.pdf      public/files/info_geo.pdf
-          cp tex/2descent_proposal/main.pdf         public/files/2descent.pdf
-          cp tex/Slides_particlegf/main.pdf         public/files/slides_particlegf.pdf
-          cp tex/research_proposal_sapienza/main.pdf         public/files/sapienza.pdf
-
+          cp -R files/*                                 public/files/
+          cp tex/cv/cv.pdf                              public/files/cv.pdf
+          cp tex/Visiting_Ricci/main.pdf                public/files/Ricci.pdf
+          cp tex/Sliding_Ricci/main.pdf                 public/files/Sliding_Ricci.pdf
+          cp tex/Sliding_Sobolev/main.pdf               public/files/Sliding_Sobolev.pdf
+          cp tex/bscthesis/bscthesis.pdf                public/files/bscthesis.pdf
+          cp tex/ot_bams/main.pdf                       public/files/ot_bams.pdf
+          cp tex/Information_Geometry/main.pdf          public/files/info_geo.pdf
+          cp tex/2descent_proposal/main.pdf             public/files/2descent.pdf
+          cp tex/Slides_particlegf/main.pdf             public/files/slides_particlegf.pdf
+          cp tex/research_proposal_sapienza/main.pdf    public/files/sapienza.pdf
+          cp tex/thesis/thesis.pdf                      public/files/thesis.pdf                
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
